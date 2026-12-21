@@ -26,7 +26,7 @@ def link(cell):
 from 分类 import classify,rules
 items=[]
 seen=set()
-for title,usage,state,sha,date,summary in table('README.md',6):
+for title,usage,state,sha,date,summary in table('仓库数据.md',6):
     name,path=link(title)
     if not re.fullmatch(r'[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+',name) or name.lower() in seen or state not in states:
         raise ValueError('请检查项目名、重复项或状态 '+title)
@@ -66,3 +66,23 @@ page=template.replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('<'
 with tempfile.NamedTemporaryFile('w',dir=root,encoding='utf8',delete=False) as f:f.write(page)
 Path(f.name).replace(root/'收藏看板.html')
 print({k:sum(i['kind']==k for i in items) for k in ['repos','web','notes']})
+
+# GitHub 阅读版和离线看板共用同一批记录。
+def write_catalog():
+    groups = {}
+    for item in items:
+        if item['kind'] == 'repos':
+            groups.setdefault(item['cat'], []).append(item)
+    lines = ['# 收藏索引', '', '[返回首页](README.md) · [验证状态说明](仓库数据.md#怎样读结论)', '']
+    categories = sorted(groups, key=lambda c: -len(groups[c]))
+    for cat in categories:
+        lines.append(f"- [{cat}](#{cat.lower().replace(' ', '-')}) · {len(groups[cat])} 项")
+    for cat in categories:
+        lines.extend(['', '## ' + cat, ''])
+        for r in sorted(groups[cat], key=lambda x: x['name'].lower()):
+            desc = r['summary'] if r['summary'] != '—' else r['tags']
+            lines.extend([f"- **[{r['name']}]({unquote(r['local'])})** · {r['status']}<br>", '  ' + desc, ''])
+        lines.append('[回到分类目录](#收藏索引)')
+    (root/'收藏索引.md').write_text('\n'.join(lines)+'\n', encoding='utf8')
+
+write_catalog()

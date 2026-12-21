@@ -18,12 +18,12 @@ def register(url):
         raise SystemExit('请检查作者和仓库名。')
     folder = root / '仓库' / (owner+'--'+repo).lower()
     note = folder / '记录.md'
-    index = root / 'README.md'
+    index = root / '仓库数据.md'
     content = index.read_text(encoding='utf8')
     link = note.relative_to(root).as_posix()
     if folder.is_symlink() or folder.exists() or link in content:
         raise SystemExit('已有记录或目录，请核对并追加复验：'+str(folder))
-    marker = '\n## 如何使用'
+    marker = '\n\n## 如何使用'
     if content.count(marker) != 1:
         raise SystemExit('请检查索引格式。')
     project = owner+'/'+repo
@@ -37,7 +37,7 @@ def register(url):
         if f.read() != content:
             raise SystemExit('索引已变化，请手动补录：'+str(note))
         f.seek(0)
-        f.write(content.replace(marker,row+marker))
+        f.write(content.replace(marker,'\n'+row.rstrip()+marker))
         f.truncate()
     print(note)
 

@@ -2,7 +2,7 @@ import json,re,subprocess,pathlib,datetime,concurrent.futures
 root=pathlib.Path(__file__).resolve().parent
 file=root/'热度快照.json'
 data=json.loads(file.read_text()) if file.exists() else {}
-names=re.findall(r'\[([\w.-]+/[\w.-]+)\]\(', (root/'README.md').read_text())
+names=re.findall(r'\[([\w.-]+/[\w.-]+)\]\(', (root/'仓库数据.md').read_text())
 def fetch(name):
  url='https://github.com/'+name
  try:
