@@ -1,0 +1,1 @@
+{"url": "https://geekychris.github.io/tools/attention-kv", "date": "2026-12-15T16:44:02", "title": "Attention and the KV cache, visually", "tags": "【教育与课程】 AI 原理可视化 · 交互演示 · EN · 教育设计合集 · AI原理专题", "summary": "可视化讲解 KV cache 的工作方式与代价，对比 O(N²) 与 O(N) 计算量及 MHA/GQA。", "usage": "已读公开页面，未验证交互、付费内容或视频全片。用同一个短句比较不同词的注意力分布，提醒学生权重不等于因果解释。 来源见《AI教育与设计资源-376项》。", "status": "已阅读"}

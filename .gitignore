@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+.venv/
+node_modules/
+/仓库/*/*
+!/仓库/*/记录.md
+!/仓库/*/梯度下降回放.html
+/封面样稿/*
+!/封面样稿/04.webp
